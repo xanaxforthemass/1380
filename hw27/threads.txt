@@ -1,0 +1,37 @@
+1. In one sentence, what does a thread share with other threads in the same process?
+    The threads share memory, such as global variables or dynamically allocated memory. 
+2. Why can counter++ produce a wrong total when two threads run it without a mutex?
+    One thread may write to a variable while the other has not finished its operation on its copy of the same variable. This is undefined behavior.
+3. What is a critical section in your program?
+    The critical section is the section where the mutex is locked, and both threads must wait their turn to operate.
+4. How did you decide which array indices each thread owns?
+    I figured it would be simplest to split it 50/50, have one do the first half while the other does the second half.
+5. When might multithreading not speed up a small array sum on your machine?
+    It might not speed it up if the overhead of creating and managing the threads outweighs the benefit of multithreading. Sequentially summing 2000 
+    elements in an array is already quite fast, so it is likely we wouldn't see a huge benefit without much larger n.
+6. In C terms, what plays the role of a linter when you use gcc -Wall -Wextra?
+    GCC has a warning system when using -Wall and -Wextra that acts as a linter since it can point out common errors that could otherwise silently compile. 
+    For example, there have been many times I have used this and it points out unused variables or incorrect data specifiers in printf statements.
+7. Why is an automated test better than only printing values and “looking at them”?
+    First, it is automated, and can give you a fast yes-or-no answer on whether or not a portion of your program is working. Second, looking at a function
+    manually is more prone to error, especially with large sums or complicated output.
+8. What does your Makefile test/check target run?
+    My MAKEFILE test just runs the ./threads executable, since my assertion is in the program itself.
+9. Name one benefit of a project-wide formatter (even if teammates disagree on style).
+    No matter what part of the project you  are in, the code is written in uniform style. Each individual can write code how they understand it,
+    but the end result will not have a scrambled mess of different code styles.
+10. If an LLM helped you write thread code, what should you disclose — and what should you not submit if you cannot explain a race or a mutex?
+    If that was the case, I should disclose that it helped me and where it did. I should not submit this assignment or any code that I don't understand or 
+    explain, including this assignment surrounding races and mutexes.
+
+Part C stuff:
+Clean compile command: 
+    david@DESKTOP-KKPTGSC:~/c23/general/hw27$ gcc -Wall -Wextra -Wpedantic -std=c23 -pthread -g -o threads threads.c
+    david@DESKTOP-KKPTGSC:~/c23/general/hw27$ 
+Clang  question:
+    A formatter saves you from arguing about code format, such as indentation.
+How to run assertion that mutex version works:
+    Just compile the program with gcc -Wall -Wextra -Wpedantic -std=c23 -pthread -g -o threads threads.c
+    do not include any flags that would disable assertions. 
+    run with ./threads
+    OR run with make test
