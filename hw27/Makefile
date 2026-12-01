@@ -1,5 +1,5 @@
-CC: gcc
-CFLAGS: -Wall -Wextra -Wpedantic -std=c23 -pthread -g
+CC = gcc
+CFLAGS = -Wall -Wextra -Wpedantic -std=c23 -pthread -g
 
 all: threads
 
