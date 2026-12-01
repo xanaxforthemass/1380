@@ -35,3 +35,25 @@ How to run assertion that mutex version works:
     do not include any flags that would disable assertions. 
     run with ./threads
     OR run with make test
+
+This assignment did not explicitly ask for git stuff, but just in case:
+git status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+david@DESKTOP-KKPTGSC:~/c23/general/hw27$ git log --oneline
+4dda09a (HEAD -> main) add gitignore, q&a for demonstration of understanding, and AI usage log
+5020881 implement multithreading functions & demo
+8a2d44d Create Makefile to simplify build process
+192af17 (origin/main, origin/HEAD) add git stuff to Q&A
+60e897e change gitignore to ignore output files
+4788a67 Add README
+1b376be Implement program demoing binary fwrite with structs
+dac894f implement non-mutating text copy program
+e95f7d0 implement program demoing read/write from file
+8764523 add text files, gitignore, and ai usage log
+cd51f64 ignore any file starting with hands_on
+3d94c2e Document recursion traces and design choices
+777815a Implement recursive functions & demonstrations
