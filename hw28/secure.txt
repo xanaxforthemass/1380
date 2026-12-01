@@ -1,0 +1,30 @@
+1. Why is gets unsafe, and what should you use instead for line input?
+    Gets can lead to a buffer overflow or undefined behavior because it does not know the size of a destination buffer, and can continue to read past it.
+    I would use fgets() instead.
+2. Why must a fixed char buf[N] copy leave room for '\0'?
+    Because without the terminator, buf[N] may hold an invalid C string, and using functions like strlen() on that buffer would be undefined behavior.
+3. In one sentence, what is a buffer overflow?
+    Buffer overflow is when data is written past the normal bounds of a buffer.
+Part B question: 
+    Why is it a dangling pointer bug to use a pointer that has been freed? Because the memory it points to has been freed. You no longer have any guarantees
+    as to what occupies that space in memory, so access is undefined behavior.
+
+    What would I run automatically before every commit or on every push?
+        I would run my make test on every commit. I would also run any other tests before a push, as well as a formatter and my usual -Wall and -Wextra compile commands.
+4. What is a dangling pointer, in one sentence?
+    A dangling pointer is a memory address that refers to deallocated memory.
+5. Why does setting a pointer to NULL after free help (even though it does not reclaim memory twice by itself)?
+    This helps because many functions check if a pointer is NULL before use, which could prevent access of a dangling pointer.
+6. What is a regression test in one sentence, and how does your make test act like one?
+    A test to make sure something that used to work still works. My make test checks the expected function of the program, in case it ever breaks later.
+7. Paste your grep command for dangerous APIs. Did it find anything in your tree?
+    grep -nE '\b(gets|strcpy|sprintf)\b' *.c *.h
+    david@DESKTOP-KKPTGSC:~/c23/general/hw28$ echo $?
+    1
+    It did not find anything, which is why it returned a 1 for the result code.
+8. Why might a simple regex miss a dangerous call that a semantic tool would still catch?
+    Because a regex can only recognize patterns in text (which could get unwieldy with complicated patterns). A semantic tool can analyze the code further
+    in order to recognize more complicated structures.
+9. If an LLM suggests using strcpy “for simplicity,” what do you do instead, and why?
+    I would use strncpy at a minimum, or, even better, use the safe_copy() function I made. Both are safer; strncpy limits the number of characters copied
+    and my safe_copy() function uses that plus extra checks to ensure safe copying.
